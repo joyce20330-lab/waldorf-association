@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>活動行事曆 - 社團法人台灣華德福親子共學協會</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#fcf9f2',
+                            text: '#5d4e43',
+                            accent: '#d97746',
+                            green: '#5b8266',
+                            border: '#e5e0dc',
+                            light: '#8A7B6F'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Helvetica Neue"', 'Arial', '"Microsoft JhengHei"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { -webkit-font-smoothing: antialiased; }
+        .hero-bg { background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45)), url('彩虹底圖.jfif') center/cover no-repeat; }
+        #mobile-menu { transition: all 0.3s ease-in-out; max-height: 0; overflow: hidden; opacity: 0; }
+        #mobile-menu.open { max-height: 450px; opacity: 1; padding-top: 1rem; padding-bottom: 1rem; }
+    </style>
+</head>
+<body class="bg-brand-bg text-brand-text min-h-screen flex flex-col font-sans">
+    
+    <!-- 導覽列 -->
+    <nav class="flex justify-between items-center px-6 md:px-[8%] py-5 border-b border-brand-border bg-brand-bg sticky top-0 z-50 shadow-sm">
+        <div class="font-medium text-lg tracking-wide text-brand-text hover:text-brand-accent transition-colors">
+            <a href="index.html">社團法人台灣華德福親子共學協會</a>
+        </div>
+
+        <div class="hidden md:flex gap-7 items-center">
+            <a href="https://taiwanwaldorf.com/" class="text-sm font-medium text-brand-text hover:text-brand-accent transition-colors">首頁</a>
+            <a href="news.html" class="text-sm font-medium text-brand-text hover:text-brand-accent transition-colors">最新消息</a>
+            <a href="about.html" class="text-sm font-medium text-brand-text hover:text-brand-accent transition-colors">協會緣起</a>
+            <a href="services.html" class="text-sm font-medium text-brand-text hover:text-brand-accent transition-colors">服務項目</a>
+            <a href="events.html" class="text-sm font-medium text-brand-text hover:text-brand-accent transition-colors">活動報名</a>
+            <a href="calendar.html" class="text-sm font-medium text-brand-text hover:text-brand-accent transition-colors">行事曆</a>
+            <a href="contact.html" class="text-sm font-medium text-brand-text hover:text-brand-accent transition-colors">聯絡我們</a>
+        </div>
+
+        <button id="menu-btn" class="md:hidden flex flex-col gap-[5px] p-2 focus:outline-none" aria-label="Toggle Menu">
+            <span id="line1" class="w-6 h-[2px] bg-brand-text block transition-transform duration-300 origin-center"></span>
+            <span id="line2" class="w-6 h-[2px] bg-brand-text block transition-opacity duration-300"></span>
+            <span id="line3" class="w-6 h-[2px] bg-brand-text block transition-transform duration-300 origin-center"></span>
+        </button>
+    </nav>
+
+    <!-- 手機版選單 -->
+    <div id="mobile-menu" class="md:hidden bg-brand-bg border-b border-brand-border absolute w-full z-40 top-[73px] shadow-lg flex flex-col items-center gap-3">
+        <a href="https://taiwanwaldorf.com/" class="w-full text-center py-2 text-brand-text hover:text-brand-accent font-medium">首頁</a>
+        <a href="news.html" class="w-full text-center py-2 text-brand-text hover:text-brand-accent font-medium">最新消息</a>
+        <a href="about.html" class="w-full text-center py-2 text-brand-text hover:text-brand-accent font-medium">協會緣起</a>
+        <a href="services.html" class="w-full text-center py-2 text-brand-text hover:text-brand-accent font-medium">服務項目</a>
+        <a href="events.html" class="w-full text-center py-2 text-brand-text hover:text-brand-accent font-medium">活動報名</a>
+        <a href="calendar.html" class="w-full text-center py-2 text-brand-text hover:text-brand-accent font-medium"行事曆</a>
+        <a href="contact.html" class="w-full text-center py-2 text-brand-text hover:text-brand-accent font-medium">聯絡我們</a>
+    </div>
+
+    <!-- 頁面橫幅 Header -->
+    <header class="hero-bg py-16 md:py-20 px-6 flex justify-center items-center shadow-inner">
+        <div class="text-center max-w-3xl">
+            <h1 class="text-3xl md:text-5xl font-bold text-white drop-shadow-md mb-4 tracking-wider">
+                活動行事曆
+            </h1>
+            <p class="text-white/90 text-sm md:text-base drop-shadow-sm leading-relaxed">
+                順應四季與生活節奏，查看每月共學、讀書會、手作課程與節慶活動
+            </p>
+        </div>
+    </header>
+
+    <!-- 主要內容區塊 -->
+    <main class="max-w-4xl mx-auto px-6 py-12 space-y-10 flex-1 w-full">
+        
+        <!-- 月曆瀏覽卡片 -->
+        <section class="bg-white p-6 md:p-10 rounded-2xl shadow-sm border border-brand-border space-y-6">
+            
+            <!-- 月份切換控制列 -->
+            <div class="max-w-xl mx-auto flex items-center justify-between bg-brand-bg border border-brand-border rounded-full p-1.5">
+                <button id="prevMonth" class="px-4 py-2 text-sm md:text-base font-medium text-brand-text hover:bg-white hover:text-brand-accent rounded-full transition-all flex items-center gap-1">
+                    <span>←</span> 上個月
+                </button>
+                <h2 id="currentMonthLabel" class="font-bold text-lg md:text-xl text-brand-green tracking-wide">
+                    2026 年 12 月
+                </h2>
+                <button id="nextMonth" class="px-4 py-2 text-sm md:text-base font-medium text-brand-text hover:bg-white hover:text-brand-accent rounded-full transition-all flex items-center gap-1">
+                    下個月 <span>→</span>
+                </button>
+            </div>
+
+            <!-- 月曆圖片顯示區 -->
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-[#F6F4EC] p-2.5 md:p-4 rounded-2xl border border-brand-border shadow-inner">
+                    <a id="calendarLink" href="images/calendar/2026-12.jpg" target="_blank" rel="noopener noreferrer" title="點擊檢視高畫質原圖" class="block group relative overflow-hidden rounded-xl">
+                        <img id="calendarImg" 
+                             src="images/calendar/2026-12.jpg" 
+                             alt="台灣華德福親子共學協會月曆" 
+                             class="w-full h-auto rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+                    </a>
+                    
+                    <!-- 尚未上傳該月圖片時的預設提示 -->
+                    <div id="fallbackMsg" class="hidden py-20 px-4 text-center space-y-3">
+                        <p class="text-3xl">🌿</p>
+                        <p class="text-lg font-bold text-brand-text">本月份行事曆正在整理中</p>
+                        <p class="text-sm text-brand-light">歡迎先切換查看其他月份，或透過官方 LINE 詢問最新開課動態</p>
+                    </div>
+                </div>
+
+                <!-- 圖片下方操作提示與下載按鈕 -->
+                <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs md:text-sm text-brand-light px-1">
+                    <p>💡 手機瀏覽可長按圖片儲存至相簿，或點擊右側按鈕檢視原圖</p>
+                    <a id="downloadBtn" 
+                       href="images/calendar/2026-12.jpg" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 text-brand-accent hover:text-[#C26325] font-bold underline underline-offset-4 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+                        </svg>
+                        開啟大圖檢視
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 行動呼籲與諮詢 CTA 區塊 -->
+        <section class="pt-2 flex flex-col items-center text-center space-y-4">
+            <p class="text-sm md:text-base text-brand-light">
+                想報名共學、工作坊或四季營隊？歡迎前往活動報名頁或直接與我們聯繫
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+                <a href="https://lin.ee/ZEibS6w" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#06C755] hover:bg-[#05b04b] text-white text-base md:text-lg px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.019 9.608.391.084.922.258 1.057.592.121.303.079.778.039 1.085l-.171 1.027c-.053.303-.242 1.186 1.039.647 1.281-.54 6.911-4.069 9.428-6.967 1.739-1.907 2.589-3.843 2.589-5.292z"/>
+                    </svg>
+                    LINE 官方諮詢
+                </a>
+
+                <a href="events.html" 
+                   class="w-full sm:w-auto inline-block bg-[#D97736] hover:bg-[#C26325] text-white text-base md:text-lg px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg">
+                    前往活動報名
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 Footer -->
+    <footer class="bg-brand-text text-white/80 py-8 px-6 text-center text-xs space-y-2 border-t border-brand-border mt-12">
+        <p class="font-medium text-white">社團法人台灣華德福親子共學協會</p>
+        <p>五芒星星親子共學園</p>
+        <p>地址：宜蘭縣三星鄉安農九路 560 號</p>
+        <p class="pt-2 text-white/50">© 台灣華德福親子共學協會 All Rights Reserved.</p>
+    </footer>
+
+    <!-- 腳本：行動選單開關 & 月曆自動切換 -->
+    <script>
+        // 1. 手機選單控制
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const line1 = document.getElementById('line1');
+        const line2 = document.getElementById('line2');
+        const line3 = document.getElementById('line3');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            if (mobileMenu.classList.contains('open')) {
+                line1.style.transform = 'translateY(7px) rotate(45deg)';
+                line2.style.opacity = '0';
+                line3.style.transform = 'translateY(-7px) rotate(-45deg)';
+            } else {
+                line1.style.transform = 'none';
+                line2.style.opacity = '1';
+                line3.style.transform = 'none';
+            }
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                line1.style.transform = 'none';
+                line2.style.opacity = '1';
+                line3.style.transform = 'none';
+            });
+        });
+
+        // 2. 月曆自動依系統年月載入與切換
+        const now = new Date();
+        let viewYear = now.getFullYear();
+        let viewMonth = now.getMonth() + 1;
+
+        const imgEl = document.getElementById('calendarImg');
+        const linkEl = document.getElementById('calendarLink');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const labelEl = document.getElementById('currentMonthLabel');
+        const fallbackEl = document.getElementById('fallbackMsg');
+
+        function updateCalendar() {
+            const mm = String(viewMonth).padStart(2, '0');
+            const filePath = `images/calendar/${viewYear}-${mm}.jpg`;
+            
+            labelEl.textContent = `${viewYear} 年 ${viewMonth} 月`;
+            linkEl.classList.remove('hidden');
+            downloadBtn.classList.remove('hidden');
+            fallbackEl.classList.add('hidden');
+            
+            imgEl.src = filePath;
+            imgEl.alt = `${viewYear}年${viewMonth}月活動行事曆`;
+            linkEl.href = filePath;
+            downloadBtn.href = filePath;
+        }
+
+        imgEl.onerror = function() {
+            linkEl.classList.add('hidden');
+            downloadBtn.classList.add('hidden');
+            fallbackEl.classList.remove('hidden');
+        };
+
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            viewMonth--;
+            if (viewMonth < 1) { viewMonth = 12; viewYear--; }
+            updateCalendar();
+        });
+
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            viewMonth++;
+            if (viewMonth > 12) { viewMonth = 1; viewYear++; }
+            updateCalendar();
+        });
+
+        // 初始化載入當月月曆
+        updateCalendar();
+    </script>
+</body>
+</html>
