@@ -5,12 +5,117 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>社團法人台灣華德福親子共學協會</title>
     <style>
-        /* ... 保留你原本 <style> 裡的全部 CSS ... */
+        body {
+            margin: 0;
+            font-family: "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+            background-color: #fcf9f2; 
+            color: #5d4e43;
+            line-height: 1.8;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* 導覽列 */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #fcf9f2; 
+            border-bottom: 1px solid #e5e0dc;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo a { font-weight: 500; font-size: 1.1rem; color: #5d4e43; text-decoration: none; }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { text-decoration: none; color: #5d4e43; font-size: 0.9rem; font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover { color: #8A7B6F; }
+
+        /* 手機版折疊按鈕 */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 5px;
+        }
+        .menu-toggle span {
+            width: 25px; height: 2px; background-color: #5d4e43; margin: 2.5px 0;
+        }
+
+        /* 英雄區 (帶彩虹底圖) */
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-image: url('彩虹底圖.jfif'); 
+            background-size: cover;
+            background-position: center;
+            padding: 80px 20px;
+        }
+
+        .text-content {
+            max-width: 650px;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8); 
+        }
+        .poem-footer { color: #5d4e43; text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8); }
+        footer { text-align: center; padding: 20px; background: #fcf9f2; font-size: 0.85rem; color: #8A7B6F; }
+
+        /* 臉書浮動按鈕 */
+        .fb-float-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #1877f2;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 2000;
+            transition: transform 0.3s;
+        }
+        .fb-float-btn:hover { transform: scale(1.1); }
+
+        footer { text-align: center; padding: 20px; background: #fcf9f2; font-size: 0.85rem; color: #8A7B6F; }
+
+        /* 手機版 RWD 設定 */
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fcf9f2;
+                padding: 20px 0;
+                gap: 15px;
+                text-align: center;
+                border-bottom: 1px solid #e5e0dc;
+            }
+            .nav-links.active { display: flex; }
+            .contact-grid { grid-template-columns: 1fr !important; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- 1. 導覽列 -->
+<!-- 導覽列（維持原本的即可，確認有包含行事曆） -->
     <nav>
         <div class="logo">
             <a href="index.html">社團法人台灣華德福親子共學協會</a>
@@ -29,9 +134,9 @@
         </div>
     </nav>
 
-    <!-- 2. 這裡放你原本的英雄區 (.hero)、臉書按鈕 (.fb-float-btn) 與頁尾 (footer) -->
+    <!-- 網頁其他內容... -->
 
-    <!-- 3. 手機版選單開關腳本（放在 </body> 正上方） -->
+    <!-- 請確認網頁最底部 </body> 前有這段 JavaScript -->
     <script>
         function toggleMenu() {
             const navLinks = document.getElementById('navLinks');
@@ -39,7 +144,6 @@
         }
     </script>
 </body>
-</html>
 
     <!-- Facebook 浮動按鈕 -->
     <a href="https://www.facebook.com/profile.php?id=100076069210460" target="_blank" class="fb-float-btn">
