@@ -128,27 +128,35 @@
 </head>
 <body>
 
+<!-- 導覽列（維持原本的即可，確認有包含行事曆） -->
     <nav>
         <div class="logo">
-            <a href="index.html" style="text-decoration: none; color: inherit;">社團法人台灣華德福親子共學協會</a>
+            <a href="index.html">社團法人台灣華德福親子共學協會</a>
         </div>
-        
         <button class="menu-toggle" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
+            <span></span><span></span><span></span>
         </button>
-
         <div class="nav-links" id="navLinks">
-            <a href="https://taiwanwaldorf.com/">首頁</a>
+            <a href="index.html">首頁</a>
             <a href="news.html">最新消息</a>
-            <a href="about.html" class="active">協會緣起</a>
+            <a href="about.html">協會緣起</a>
             <a href="services.html">服務項目</a>
             <a href="events.html">活動報名</a>
             <a href="calendar.html">行事曆</a>
             <a href="contact.html">聯絡我們</a>
         </div>
     </nav>
+
+    <!-- 網頁其他內容... -->
+
+    <!-- 請確認網頁最底部 </body> 前有這段 JavaScript -->
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
 
     <main class="about-hero">
         <div class="about-container">
